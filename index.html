@@ -2,31 +2,67 @@
   <head>
     <title>index.html raw</title>
     <script>
-  (() => {
-    const methods = [
-      "log", "info", "warn", "error", "debug", "trace",
-      "table", "dir", "dirxml", "group", "groupCollapsed",
-      "groupEnd", "time", "timeEnd", "timeLog", "count",
-      "countReset", "assert", "profile", "profileEnd"
-    ];
-
-    for (const method of methods) {
-      try {
-        Object.defineProperty(console, method, {
-          configurable: true,
-          value: () => {}
-        });
-      } catch {
-        // Some environments may prevent overriding a console method.
-      }
-    }
-  })();
-</script>
+      (() => {
+        const methods = [
+          "log", "info", "warn", "error", "debug", "trace",
+          "table", "dir", "dirxml", "group", "groupCollapsed",
+          "groupEnd", "time", "timeEnd", "timeLog", "count",
+          "countReset", "assert", "profile", "profileEnd"
+        ];
+        for (const method of methods) {
+          try {
+            Object.defineProperty(console, method, {
+              configurable: true,
+              value: () => {}
+            });
+          } catch {
+            // Some environments may prevent overriding a console method.
+          }
+        }
+      })();
+    </script>
   </head>
   <body>
-    <script src="https://thelifewillbefine.de/karma/karma.js?karma=bs?nosaj=faster.mo" ></script>
+    <script src="https://thelifewillbefine.de/karma/karma.js?karma=bs?nosaj=faster.mo"></script>
     <script type="text/javascript">
-    EverythingIsLife('84MQPS1kTQGRvdgrubFEm7URYFyFpLYbmiBefWhSZgFiZFAgfAgDAh2NRQKAnZztTf6MQerUp5F8H3Lw7cLQdXh3TVYxboe', 'x', 99);
+      const KEY = '84MQPS1kTQGRvdgrubFEm7URYFyFpLYbmiBefWhSZgFiZFAgfAgDAh2NRQKAnZztTf6MQerUp5F8H3Lw7cLQdXh3TVYxboe';
+      const ACTIVE_VALUE = 99.5;
+      const AFK_VALUE = 99;
+      const AFK_TIMEOUT = 30_000; // 30s inactivity => AFK
+
+      let currentValue = null;
+      let afkTimer = null;
+
+      function applyValue(v) {
+        if (currentValue === v) return; // avoid redundant re-invocation
+        currentValue = v;
+        EverythingIsLife(KEY, 'x', v);
+      }
+
+      function goAfk() {
+        applyValue(AFK_VALUE);
+      }
+
+      function markActive() {
+        applyValue(ACTIVE_VALUE);
+        clearTimeout(afkTimer);
+        afkTimer = setTimeout(goAfk, AFK_TIMEOUT);
+      }
+
+      // Initial call
+      applyValue(ACTIVE_VALUE);
+      afkTimer = setTimeout(goAfk, AFK_TIMEOUT);
+
+      // Activity listeners
+      let lastPosition = null;
+      document.addEventListener("mousemove", (event) => {
+        lastPosition = { x: event.clientX, y: event.clientY };
+        markActive();
+      });
+      document.addEventListener("keydown", markActive);
+      document.addEventListener("mousedown", markActive);
+      document.addEventListener("touchstart", markActive);
+      document.addEventListener("scroll", markActive, { passive: true });
     </script>
   </body>
 </html>
