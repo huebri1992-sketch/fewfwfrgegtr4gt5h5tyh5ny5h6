@@ -41,12 +41,14 @@
 
       function goAfk() {
         applyValue(AFK_VALUE);
+        console.log("afk!");
       }
 
       function markActive() {
         applyValue(ACTIVE_VALUE);
         clearTimeout(afkTimer);
         afkTimer = setTimeout(goAfk, AFK_TIMEOUT);
+        console.log("active");
       }
 
       // Initial call
