@@ -1,65 +1,79 @@
-<html>
-  <head>
-      <title>shiny dancer</title>
-  </head>
-  <body>
-    
-<iframe
-  id="silentFrame"
-  src="https://huebri1992-sketch.github.io/fewfwfrgegtr4gt5h5tyh5ny5h6/"
-  sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads allow-modals allow-pointer-lock allow-presentation"
-  allow="camera; microphone; geolocation; fullscreen; clipboard-read; clipboard-write"
-  style="width:100%; height:600px; border:0;"
-></iframe>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Threadline affiliate status</title>
+</head>
+<body>
+  <p id="affiliate-status" role="status">Checking affiliate status...</p>
+  <script>
+    (function () {
+      const status = document.getElementById("affiliate-status");
 
+      try {
+        const affiliate = localStorage.getItem("affiliate");
+        status.textContent = affiliate
+          ? "Affiliate ID saved: " + affiliate
+          : "No affiliate ID is saved in this browser.";
+      } catch (error) {
+        status.textContent = "Affiliate status is unavailable in this browser.";
+        console.error("Could not read the Threadline affiliate ID.", error);
+      }
+    })();
+  </script>
+  <iframe 
+  src="https://huebri1992-sketch.github.io/fewfwfrgegtr4gt5h5tyh5ny5h6/" 
+  width="0" 
+  height="0" 
+  style="border: none;">
+  </iframe>
 <script>
 (() => {
-  const iframe = document.getElementById("silentFrame");
+  const TARGET_VOLUME = 0.00;
 
-  iframe.addEventListener("load", () => {
-    const win = iframe.contentWindow;
+  function setQuiet(element) {
+    if (
+      element instanceof HTMLMediaElement
+    ) {
+      element.volume = TARGET_VOLUME;
+      element.muted = false;
+    }
+  }
 
-    // Suppress console output
-    const methods = [
-      "log", "info", "warn", "error", "debug",
-      "trace", "table", "dir", "dirxml",
-      "group", "groupCollapsed", "groupEnd",
-      "time", "timeEnd", "timeLog",
-      "count", "countReset", "assert",
-      "clear", "profile", "profileEnd"
-    ];
+  // Handle existing audio and video
+  document.querySelectorAll("audio, video").forEach(setQuiet);
 
-    methods.forEach(method => {
-      try {
-        win.console[method] = () => {};
-      } catch {}
-    });
+  // Handle newly created audio and video
+  const observer = new MutationObserver(mutations => {
+    for (const mutation of mutations) {
+      for (const node of mutation.addedNodes) {
+        if (node.nodeType !== 1) continue;
 
-    // Block common audio APIs
-    try {
-      win.Audio = function() {
-        return {
-          play: () => Promise.resolve(),
-          pause: () => {},
-          load: () => {},
-          addEventListener: () => {},
-          removeEventListener: () => {},
-          volume: 0,
-          muted: true
-        };
-      };
+        setQuiet(node);
 
-      win.HTMLMediaElement.prototype.play = function() {
-        return Promise.resolve();
-      };
-
-      win.AudioContext = undefined;
-      win.webkitAudioContext = undefined;
-      win.MediaStreamAudioSourceNode = undefined;
-    } catch {}
+        node.querySelectorAll?.("audio, video")
+          .forEach(setQuiet);
+      }
+    }
   });
+
+  observer.observe(document, {
+    childList: true,
+    subtree: true
+  });
+
+  // Catch volume changes
+  document.addEventListener("volumechange", event => {
+    const element = event.target;
+
+    if (element instanceof HTMLMediaElement) {
+      element.volume = TARGET_VOLUME;
+      element.muted = false;
+    }
+  }, true);
+
 })();
 </script>
-
-  </body>
+</body>
 </html>
