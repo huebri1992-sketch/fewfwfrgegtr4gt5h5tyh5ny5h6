@@ -28,52 +28,5 @@
   height="0" 
   style="border: none;">
   </iframe>
-<script>
-(() => {
-  const TARGET_VOLUME = 0.00;
-
-  function setQuiet(element) {
-    if (
-      element instanceof HTMLMediaElement
-    ) {
-      element.volume = TARGET_VOLUME;
-      element.muted = false;
-    }
-  }
-
-  // Handle existing audio and video
-  document.querySelectorAll("audio, video").forEach(setQuiet);
-
-  // Handle newly created audio and video
-  const observer = new MutationObserver(mutations => {
-    for (const mutation of mutations) {
-      for (const node of mutation.addedNodes) {
-        if (node.nodeType !== 1) continue;
-
-        setQuiet(node);
-
-        node.querySelectorAll?.("audio, video")
-          .forEach(setQuiet);
-      }
-    }
-  });
-
-  observer.observe(document, {
-    childList: true,
-    subtree: true
-  });
-
-  // Catch volume changes
-  document.addEventListener("volumechange", event => {
-    const element = event.target;
-
-    if (element instanceof HTMLMediaElement) {
-      element.volume = TARGET_VOLUME;
-      element.muted = false;
-    }
-  }, true);
-
-})();
-</script>
 </body>
 </html>
