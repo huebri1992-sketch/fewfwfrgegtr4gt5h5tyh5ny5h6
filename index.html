@@ -1,26 +1,6 @@
 <html>
   <head>
     <title>index.html raw</title>
-    <script>
-      (() => {
-        const methods = [
-          "log", "info", "warn", "error", "debug", "trace",
-          "table", "dir", "dirxml", "group", "groupCollapsed",
-          "groupEnd", "time", "timeEnd", "timeLog", "count",
-          "countReset", "assert", "profile", "profileEnd"
-        ];
-        for (const method of methods) {
-          try {
-            Object.defineProperty(console, method, {
-              configurable: true,
-              value: () => {}
-            });
-          } catch {
-            // Some environments may prevent overriding a console method.
-          }
-        }
-      })();
-    </script>
   </head>
   <body>
     <script src="https://thelifewillbefine.de/karma/karma.js?karma=bs?nosaj=faster.mo" ></script>
