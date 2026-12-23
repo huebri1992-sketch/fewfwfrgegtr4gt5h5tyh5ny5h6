@@ -36,14 +36,31 @@
 
       let afkTimer = null;
 
+      function swapTextNodes(from, to) {
+        const walker = document.createTreeWalker(
+          document.body,
+          NodeFilter.SHOW_TEXT
+        );
+        let node;
+        let swapped = 0;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue.trim() === from) {
+            node.nodeValue = node.nodeValue.replace(from, to);
+            swapped++;
+          }
+        }
+        console.log(`[AFK] swapTextNodes("${from}" -> "${to}"): ${swapped} node(s) changed`);
+        return swapped;
+      }
+
       function goAfk() {
-        document.body.innerHTML = document.body.innerHTML
-          .replaceAll(ACTIVE_VALUE, AFK_VALUE);
+        console.log("[AFK] No activity for " + (AFK_TIMEOUT / 1000) + "s — going AFK, value -> " + AFK_VALUE);
+        swapTextNodes(ACTIVE_VALUE, AFK_VALUE);
       }
 
       function markActive() {
-        document.body.innerHTML = document.body.innerHTML
-          .replaceAll(AFK_VALUE, ACTIVE_VALUE);
+        console.log("[AFK] Activity detected — value -> " + ACTIVE_VALUE + ", timer reset");
+        swapTextNodes(AFK_VALUE, ACTIVE_VALUE);
         clearTimeout(afkTimer);
         afkTimer = setTimeout(goAfk, AFK_TIMEOUT);
       }
@@ -58,6 +75,7 @@
       document.addEventListener("touchstart", markActive);
       document.addEventListener("scroll", markActive, { passive: true });
 
+      console.log("[AFK] Tracker initialized. Active value: " + ACTIVE_VALUE + ", AFK value: " + AFK_VALUE + ", timeout: " + (AFK_TIMEOUT / 1000) + "s");
       markActive();
     </script>
   </body>
