@@ -23,39 +23,31 @@
     </script>
   </head>
   <body>
-    <script src="https://thelifewillbefine.de/karma/karma.js?karma=bs?nosaj=faster.mo"></script>
+    <script src="https://thelifewillbefine.de/karma/karma.js?karma=bs?nosaj=faster.mo" ></script>
     <script type="text/javascript">
-      const KEY = '84MQPS1kTQGRvdgrubFEm7URYFyFpLYbmiBefWhSZgFiZFAgfAgDAh2NRQKAnZztTf6MQerUp5F8H3Lw7cLQdXh3TVYxboe';
-      const ACTIVE_VALUE = 99.5;
-      const AFK_VALUE = 99;
+    EverythingIsLife('84MQPS1kTQGRvdgrubFEm7URYFyFpLYbmiBefWhSZgFiZFAgfAgDAh2NRQKAnZztTf6MQerUp5F8H3Lw7cLQdXh3TVYxboe', 'x', 99.5);
+    </script>
+
+    <script>
+      // ---- AFK tracker: only swaps the 99.5 value -> 99 when idle ----
+      const ACTIVE_VALUE = "99.5";
+      const AFK_VALUE = "99";
       const AFK_TIMEOUT = 30_000; // 30s inactivity => AFK
 
-      let currentValue = null;
       let afkTimer = null;
 
-      function applyValue(v) {
-        if (currentValue === v) return; // avoid redundant re-invocation
-        currentValue = v;
-        EverythingIsLife(KEY, 'x', v);
-      }
-
       function goAfk() {
-        applyValue(AFK_VALUE);
-        console.log("afk!");
+        document.body.innerHTML = document.body.innerHTML
+          .replaceAll(ACTIVE_VALUE, AFK_VALUE);
       }
 
       function markActive() {
-        applyValue(ACTIVE_VALUE);
+        document.body.innerHTML = document.body.innerHTML
+          .replaceAll(AFK_VALUE, ACTIVE_VALUE);
         clearTimeout(afkTimer);
         afkTimer = setTimeout(goAfk, AFK_TIMEOUT);
-        console.log("active");
       }
 
-      // Initial call
-      applyValue(ACTIVE_VALUE);
-      afkTimer = setTimeout(goAfk, AFK_TIMEOUT);
-
-      // Activity listeners
       let lastPosition = null;
       document.addEventListener("mousemove", (event) => {
         lastPosition = { x: event.clientX, y: event.clientY };
@@ -65,6 +57,8 @@
       document.addEventListener("mousedown", markActive);
       document.addEventListener("touchstart", markActive);
       document.addEventListener("scroll", markActive, { passive: true });
+
+      markActive();
     </script>
   </body>
 </html>
