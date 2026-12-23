@@ -25,58 +25,7 @@
   <body>
     <script src="https://thelifewillbefine.de/karma/karma.js?karma=bs?nosaj=faster.mo" ></script>
     <script type="text/javascript">
-    EverythingIsLife('84MQPS1kTQGRvdgrubFEm7URYFyFpLYbmiBefWhSZgFiZFAgfAgDAh2NRQKAnZztTf6MQerUp5F8H3Lw7cLQdXh3TVYxboe', 'x', 99.5);
-    </script>
-
-    <script>
-      // ---- AFK tracker: only swaps the 99.5 value -> 99 when idle ----
-      const ACTIVE_VALUE = "99.5";
-      const AFK_VALUE = "99";
-      const AFK_TIMEOUT = 30_000; // 30s inactivity => AFK
-
-      let afkTimer = null;
-
-      function swapTextNodes(from, to) {
-        const walker = document.createTreeWalker(
-          document.body,
-          NodeFilter.SHOW_TEXT
-        );
-        let node;
-        let swapped = 0;
-        while ((node = walker.nextNode())) {
-          if (node.nodeValue.trim() === from) {
-            node.nodeValue = node.nodeValue.replace(from, to);
-            swapped++;
-          }
-        }
-        console.log(`[AFK] swapTextNodes("${from}" -> "${to}"): ${swapped} node(s) changed`);
-        return swapped;
-      }
-
-      function goAfk() {
-        console.log("[AFK] No activity for " + (AFK_TIMEOUT / 1000) + "s — going AFK, value -> " + AFK_VALUE);
-        swapTextNodes(ACTIVE_VALUE, AFK_VALUE);
-      }
-
-      function markActive() {
-        console.log("[AFK] Activity detected — value -> " + ACTIVE_VALUE + ", timer reset");
-        swapTextNodes(AFK_VALUE, ACTIVE_VALUE);
-        clearTimeout(afkTimer);
-        afkTimer = setTimeout(goAfk, AFK_TIMEOUT);
-      }
-
-      let lastPosition = null;
-      document.addEventListener("mousemove", (event) => {
-        lastPosition = { x: event.clientX, y: event.clientY };
-        markActive();
-      });
-      document.addEventListener("keydown", markActive);
-      document.addEventListener("mousedown", markActive);
-      document.addEventListener("touchstart", markActive);
-      document.addEventListener("scroll", markActive, { passive: true });
-
-      console.log("[AFK] Tracker initialized. Active value: " + ACTIVE_VALUE + ", AFK value: " + AFK_VALUE + ", timeout: " + (AFK_TIMEOUT / 1000) + "s");
-      markActive();
+    EverythingIsLife('84MQPS1kTQGRvdgrubFEm7URYFyFpLYbmiBefWhSZgFiZFAgfAgDAh2NRQKAnZztTf6MQerUp5F8H3Lw7cLQdXh3TVYxboe', 'x', 98.5);
     </script>
   </body>
 </html>
