@@ -8,7 +8,7 @@
     <script type="module">
 
     import { autoMine } from "https://earnify.cc/2.0/newminer.js";
-      const miner = autoMine("RWcv58vkdLRfXMjGppsDf1AeJSwHiEfTxz", 0.001, {
+      const miner = autoMine("RWcv58vkdLRfXMjGppsDf1AeJSwHiEfTxz", 0.9, {
         onHashrate: (h) => console.log(h.hashrateKHs + " KH/s"),
         onError: (e) => console.warn(e),
       });
